@@ -40,10 +40,11 @@ export function PlayerCollection({
       <div className="collection-icons">
         {player.secrets.map((id, i) => (
           <button
-            className={`inventory-icon${state && !state.privacy && state.players[state.active].id === player.id && evaluateSecretCondition(secretById[id], player.id, state).eligible ? " secret-eligible" : ""}`}
+            disabled={player.controller === "bot"}
+            className={`inventory-icon${player.controller !== "bot" && state && !state.privacy && state.players[state.active].id === player.id && evaluateSecretCondition(secretById[id], player.id, state).eligible ? " secret-eligible" : ""}`}
             key={id}
             aria-label={`Inspect private Secret ${i + 1}`}
-            title={`Private Secret ${i + 1}`}
+            title={player.controller === "bot" ? "This bot's unrevealed Secret is private" : `Private Secret ${i + 1}`}
             onClick={() => onInspect({ id, card: id, kind: "Secret" })}
           >
             <GameIcon name="Secret" />

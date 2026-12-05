@@ -355,3 +355,9 @@ Music now continues uninterrupted across turn changes and the privacy handoff sc
 Replaced synthesized effects with 22 downloaded CC0 audio files: performed evil laughter, glass breaking, three stone footsteps, animal/fantasy companion cues, parchment, book learning, magic, gem placement and object/endgame cues. Added companion-discovery detection without replay on transfer, a generic Secret cue that does not identify the private card, per-effect volume balancing and caching. Sound settings now offer a preview selector and source credits. Music still continues through turns.
 
 Validation: 437 unit/component tests and two browser audio tests pass, including decoding every downloaded effect and checking non-silent audio. Source attribution and original filenames are retained in public/audio/sfx/CREDITS.md.
+
+## Bot players — 2026-11-22
+
+Added per-hero Human/Bot setup and saved controller settings, a deterministic domain planner, and cancellable automatic turns. Bots resolve mandatory choices and all Black Mirror curses, select Kaleidoscope cells, gather and share mirror halves, learn/use cards, claim Secrets, install Gems and pursue legal movement. Added visible decision explanations, pause/resume, takeover, private bot holdings and legacy-save migration. Strategy and limitations are documented in BOTS.md.
+
+Bot validation: 480 unit/component tests and five browser tests pass; TypeScript passes. Coverage includes all 35 curses, hidden-information independence, shared final-pair handoff to a healthier hero, a complete seeded expedition through defeat, and a separate final-mirror victory scenario. Production compilation and page generation succeed, but the existing Next.js dependency SecurityFatalError still exits the build with a security advisory.

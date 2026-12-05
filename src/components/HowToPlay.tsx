@@ -17,6 +17,13 @@ export function HowToPlay() {
       <section>
         <h3>1. Gather the party</h3>
         <p>
+          Select Human or Bot for each hero. Bots explore, gather supplies, use
+          cards and restore mirrors automatically. They prioritize completing
+          mirror pairs and surviving curses, and share mirror halves when needed.
+          Use Pause bots to stop automation or Take control to play a bot's hero
+          yourself. Bot choices follow the same rules and carrying limits.
+        </p>
+        <p>
           Choose 2–5 heroes and share one screen. Everyone starts in the central
           Hall with 18 Courage, empty pockets and four locked Spell slots. Each
           new expedition shuffles the castle and card decks. Use Resume to

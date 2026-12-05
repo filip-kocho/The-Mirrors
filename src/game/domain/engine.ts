@@ -113,6 +113,7 @@ const tokenSchema = z.object({
   fearEncounter: z.string().optional(),
 });
 const heroSchema = z.object({
+  controller: z.enum(["human", "bot"]).default("human"),
   id: z.string(),
   name: z.string(),
   room: z.string(),
@@ -169,6 +170,10 @@ export const stateSchema = z.object({
   ),
 });
 export const gameSchema = stateSchema.extend({
+  botMemory: z.record(z.string(), z.object({
+    turn: z.number(), actions: z.array(z.string()),
+    visits: z.record(z.string(), z.number()),
+  })).default({}),
   magic: magicSchema,
   spells: spellStateSchema,
   blackMirror: blackMirrorStateSchema,
@@ -485,6 +490,7 @@ export function initialState(
     seed,
     rules,
     players: names.map((name, i) => ({
+      controller: "human" as const,
       id: `P${i + 1}`,
       name: name.trim(),
       room: "Hall",
@@ -500,6 +506,7 @@ export function initialState(
       dead: false,
     })),
     rooms,
+    botMemory: {},
     active: 0,
     turn: 1,
     moved: false,

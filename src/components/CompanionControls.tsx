@@ -65,7 +65,7 @@ export function CompanionControls({
             Before movement, choose one adjacent unexplored room. Only you learn
             its Sigil color; its findings remain hidden.
           </p>
-          {!!s.spells.visions[player.id]?.length && (
+          {player.controller !== "bot" && !!s.spells.visions[player.id]?.length && (
             <section aria-label="Private scouting results">
               <h4>Only {player.name}'s knowledge</h4>
               {s.spells.visions[player.id].map((id) => (

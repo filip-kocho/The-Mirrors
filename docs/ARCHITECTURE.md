@@ -47,3 +47,7 @@ Spell execution uses per-ID typed operations with shared movement, physical tran
 
 
 Resource v0.6: `magicState.ts` defines the ten canonical Diamond records, available Wild storage and central installation. `magicResources.ts` validates commands, readiness, transfer, exhaustion and installation. Wild Quick/Permanent/spent tokens reuse the existing physical Sigil lifecycle; available Wilds never enter the colored-only Knowledge or achievement arrays. Every Quick token records its socket index, including after partial early return. The central `gainCourage` pipeline handles all awards.
+
+## Bot players
+
+`game/bots/planner.ts` selects deterministic commands using public board state and owned resources. `applyBotAction` runs the authoritative reducer and records bounded turn history and visit counts. `useGameStore` separates human and bot dispatch sources; `BotControls` owns one cancellable timer and surfaces pause/takeover. Controller and memory fields are schema-defaulted for legacy saves. No external inference service is used.

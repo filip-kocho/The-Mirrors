@@ -2663,3 +2663,9 @@ dialog.card-inspector-dialog {
  .game-card.card-spell .card-rules p { font-size: 11px; }
  .game-card.card-white-mirror .card-title h2 { font-size: 16px; }
 }
+.bot-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; padding: 12px 18px; border: 1px solid #82709c; border-radius: 10px; background: #211e2a; }
+.bot-controls > div { flex: 1; min-width: 200px; }
+.bot-controls p { margin: 4px 0; font-size: 13px; color: #d7cce4; }
+.bot-controls label { display: inline-flex; gap: 8px; align-items: center; margin: 8px; }
+.bot-controls select, .name-fields select { background: #242035; color: #f3e5c8; border: 1px solid #9a845e; border-radius: 5px; padding: 8px; }
+.name-fields select { margin-top: 8px; width: 100%; }

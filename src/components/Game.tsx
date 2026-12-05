@@ -1,5 +1,6 @@
 "use client";
 import { CompanionControls } from "./CompanionControls";
+import { BotControls, useBotDriver } from "./BotControls";
 import { MovementBadge } from "./MovementBadge";
 import { CardBack } from "./CardBack";
 import { GemStorage, RoomGems } from "./GemStorage";
@@ -63,6 +64,8 @@ const tint: Record<string, string> = {
 const heroColors = ["#efc77b", "#84c5da", "#d69ed7", "#9acf9e", "#f19b87"];
 const label = tokenLabel;
 export function Game() {
+  useBotDriver();
+  const [controllers, setControllers] = useState<("human" | "bot")[]>(["human", "human", "human", "human", "human"]);
   const {
     game: s,
     error,
@@ -391,6 +394,10 @@ export function Game() {
                     )
                   }
                 />
+                <select aria-label={`Hero ${i + 1} controller`} value={controllers[i]}
+                  onChange={(event) => setControllers(controllers.map((value, j) => i === j ? event.target.value as "human" | "bot" : value))}>
+                  <option value="human">Human</option><option value="bot">Bot</option>
+                </select>
               </label>
             ))}
           </div>
@@ -408,7 +415,7 @@ export function Game() {
               Remove hero
             </button>
           </div>
-          <button className="primary wide" onClick={() => start(names, "")}>
+          <button className="primary wide" onClick={() => start(names, "", controllers)}>
             Enter the castle <span>→</span>
           </button>
           <button className="wide" onClick={resume}>
@@ -561,7 +568,7 @@ export function Game() {
       />
     </div>
   );
-  if (s.privacy)
+  if (s.privacy && p.controller !== "bot")
     return (
       <main className="privacy">
         <div className="ornament">◇</div>
@@ -597,6 +604,7 @@ export function Game() {
           </button>
         </div>
       </header>
+      <BotControls />
       <div className="turn-banner">
         <div>
           <span className="turn-number">{String(s.turn).padStart(2, "0")}</span>
@@ -798,7 +806,7 @@ export function Game() {
               dispatch={dispatch}
               openPuzzle={() => setPuzzleOpen(true)}
             />
-            {visibleSpellColors(s).length > 0 && (
+            {p.controller !== "bot" && visibleSpellColors(s).length > 0 && (
               <details>
                 <summary>Private fragment visions</summary>
                 {visibleSpellColors(s).map((id) => (
@@ -1196,15 +1204,15 @@ export function Game() {
           </section>
         </div>
       </div>
-      <SpellPrompts s={s} dispatch={dispatch} />
+      {(s.spells.consent ? s.players.find((h) => h.id === s.spells.consent!.hero)?.controller !== "bot" : p.controller !== "bot") && <SpellPrompts s={s} dispatch={dispatch} />}
       <SignaturePanel key={`${p.id}-${s.turn}`} s={s} />
-      {s.blackMirror.resolution?.choice && (
+      {p.controller !== "bot" && s.blackMirror.resolution?.choice && (
         <CurseChoiceDialog s={s} dispatch={dispatch} error={error} />
       )}
-      {s.pending?.stage === "penalty" && !s.blackMirror.resolution && (
+      {p.controller !== "bot" && s.pending?.stage === "penalty" && !s.blackMirror.resolution && (
         <PenaltyDialog s={s} dispatch={dispatch} error={error} />
       )}
-      {puzzleOpen &&
+      {p.controller !== "bot" && puzzleOpen &&
         s.pending?.stage !== "penalty" &&
         !s.blackMirror.resolution && (
           <KaleidoscopeBoard

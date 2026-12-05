@@ -102,3 +102,9 @@ CONFIRMED: discard leaves the object in the current room with pickup blocked for
 Poe now privately scouts one adjacent unexplored room before mandatory movement. Results persist only in the scouting hero's saved knowledge; the room, findings and public log do not reveal its color. Julia now discounts one Earth/Water learning requirement while in the learner's room, minimum one Element remaining, with validated payment and passive status UI. All ten printed Companion abilities now have executable behavior; see COMPANION_ABILITIES.md.
 
 PROVISIONAL: Julia refreshes once per player turn (configurable as TURN or ROUND in companionPolicies.juliaRefresh). Her discount does not stack with Grimoire; Grimoire takes precedence without consuming Julia's use. Poe permits one room per owner turn, following the catalog's one-room pre-movement scope; blocked corridors do not prevent visual scouting of a physically adjacent room.
+
+## Bot automation
+
+CONFIRMED: Each hero may be Human or Bot; bots use existing validated commands with no rules exemptions. Human prompts and private bot Secrets/visions remain protected. Controller and decision memory persist in saves.
+
+PROVISIONAL: Deterministic weighted priorities, bounded target search and the optional-action budget are bot strategy tuning, not tabletop rules. See BOTS.md.
