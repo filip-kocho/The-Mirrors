@@ -1,4 +1,5 @@
 import type { Card } from "../game/cards/catalog";
+import { assetPath } from "../assetPath";
 export const cardBackFamilies = [
   "White Mirror",
   "Black Mirror",
@@ -29,4 +30,4 @@ export function CardBack({ card }: { card: Card }) {
 }
 
 export const cardBackImage = (family: string) =>
-  `url("/art/back-${family.toLowerCase().replaceAll(" ", "-")}.svg")`;
+  `url("${assetPath(`/art/back-${family.toLowerCase().replaceAll(" ", "-")}.svg`)}")`;

@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { iconAtlas } from "./iconAtlas";
+import { assetPath } from "../assetPath";
 function AtlasArtwork({ name }: { name: string }) {
   const clipId = useId().replaceAll(":", "");
   const artwork = iconAtlas[name];
@@ -19,7 +20,7 @@ function AtlasArtwork({ name }: { name: string }) {
       </defs>
       <g clipPath={`url(#${clipId})`}>
         <image
-          href={`/icons/${artwork.file}.png`}
+          href={assetPath(`/icons/${artwork.file}.png`)}
           x={-x}
           y={-y}
           width="1536"

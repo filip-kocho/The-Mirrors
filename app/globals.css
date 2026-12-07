@@ -2303,30 +2303,30 @@ dialog.card-inspector-dialog {
   .card-inspector-dialog:has(> .spell-action-panel)[open] { display: block; }
   .card-inspector-dialog > .spell-action-panel { margin-top: 16px; }
 }
-.companion-portrait { position: absolute; inset: 0; background-image: url('/art/companion-portraits.webp'); background-size: 500% 200%; background-repeat: no-repeat; }
+.companion-portrait { position: absolute; inset: 0; background-image: url('../public/art/companion-portraits.webp'); background-size: 500% 200%; background-repeat: no-repeat; }
 .card-companion .card-illustration::before, .card-companion .card-illustration::after { display: none; }
 
 .card-companion .card-illustration { height: auto; aspect-ratio: 1; }
 
 /* Stable IT-01..25 positions in the locally bundled Item illustration atlas. */
-.item-portrait { position: absolute; inset: 0; background-image: url('/art/item-portraits.webp'); background-size: 500% 500%; background-repeat: no-repeat; }
+.item-portrait { position: absolute; inset: 0; background-image: url('../public/art/item-portraits.webp'); background-size: 500% 500%; background-repeat: no-repeat; }
 .card-item .card-illustration { height: auto; aspect-ratio: 1; }
 .card-item .card-illustration::before, .card-item .card-illustration::after { display: none; }
 
 /* Spell scenes follow SP-01..35 in seven columns and five rows. */
-.spell-portrait { position: absolute; inset: 0; background-image: url('/art/spell-portraits.webp'); background-size: 700% 500%; background-repeat: no-repeat; }
+.spell-portrait { position: absolute; inset: 0; background-image: url('../public/art/spell-portraits.webp'); background-size: 700% 500%; background-repeat: no-repeat; }
 .card-spell .card-illustration { height: auto; aspect-ratio: 1; }
 .card-spell .card-illustration::before, .card-spell .card-illustration::after { display: none; }
 
-.secret-portrait { position: absolute; inset: 0; background-image: url('/art/secret-portraits.webp'); background-size: 500% 300%; background-repeat: no-repeat; }
+.secret-portrait { position: absolute; inset: 0; background-image: url('../public/art/secret-portraits.webp'); background-size: 500% 300%; background-repeat: no-repeat; }
 .card-secret .card-illustration { height: auto; aspect-ratio: 1; }
 .mirror-portrait { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; }
 .card-secret .card-illustration::before, .card-secret .card-illustration::after,
 .card-white-mirror .card-illustration::before, .card-white-mirror .card-illustration::after,
 .card-black-mirror .card-illustration::before, .card-black-mirror .card-illustration::after { display: none; }
 
-.card-white-mirror .mirror-portrait { background-image: url('/art/mirror-white.webp'); }
-.card-black-mirror .mirror-portrait { background-image: url('/art/mirror-black.webp'); }
+.card-white-mirror .mirror-portrait { background-image: url('../public/art/mirror-white.webp'); }
+.card-black-mirror .mirror-portrait { background-image: url('../public/art/mirror-black.webp'); }
 .card-white-mirror .card-illustration, .card-black-mirror .card-illustration { width: 62%; height: auto; aspect-ratio: 2 / 3; }
 
 /* Two fixed physical formats with one shared dark-fantasy frame system. */
@@ -2345,7 +2345,7 @@ dialog.card-inspector-dialog {
 .game-card.card-companion { --card-accent: #78c7ad; --card-aura: #317961; }
 .game-card.card-secret { --card-accent: #e58da7; --card-aura: #923c60; }
 .game-card::before { inset: 10px; border-color: #96774499; border-radius: 9px; }
-.game-card::after { content: ""; pointer-events: none; position: absolute; inset: 4px; background: color-mix(in srgb, var(--card-accent) 35%, #78512d); mask: url('/art/card-filigree.svg') center / 100% 100% no-repeat; }
+.game-card::after { content: ""; pointer-events: none; position: absolute; inset: 4px; background: color-mix(in srgb, var(--card-accent) 35%, #78512d); mask: url('../public/art/card-filigree.svg') center / 100% 100% no-repeat; }
 .game-card > .card-family-line { flex: 0 0 20px; }
 .game-card .card-family-line, .game-card .card-imprint { color: #675037; }
 .game-card > .card-title { flex: 0 0 66px; min-height: 0; margin: 6px 0; padding: 5px; display: grid; place-items: center; border-color: #aa8956; background: linear-gradient(90deg, #c6ac7a55, #fff4d8, #c6ac7a55); box-shadow: inset 0 0 0 2px #f8ebcc, inset 0 0 0 3px #ac8b5855; }
@@ -2365,7 +2365,7 @@ dialog.card-inspector-dialog {
   padding: 45px 18px 34px; border-width: 6px; border-radius: 50%; justify-content: flex-start;
 }
 .game-card.card-white-mirror::before, .game-card.card-black-mirror::before { inset: 10px; border-radius: 50%; border-width: 1px; }
-.game-card.card-white-mirror::after, .game-card.card-black-mirror::after { mask-image: url("/art/mirror-filigree.svg"); background: color-mix(in srgb, var(--card-accent) 35%, #78512d); }
+.game-card.card-white-mirror::after, .game-card.card-black-mirror::after { mask-image: url("../public/art/mirror-filigree.svg"); background: color-mix(in srgb, var(--card-accent) 35%, #78512d); }
 .game-card.card-white-mirror > .card-family-line, .game-card.card-black-mirror > .card-family-line { flex-basis: 30px; }
 .game-card.card-white-mirror > .card-title, .game-card.card-black-mirror > .card-title { flex-basis: 62px; width: 78%; background: none; box-shadow: none; border: 0; }
 .game-card.card-white-mirror .card-title h2, .game-card.card-black-mirror .card-title h2 { font-size: 21px; }
@@ -2500,8 +2500,8 @@ dialog.card-inspector-dialog {
 .game-card.card-white-mirror > .card-illustration, .game-card.card-black-mirror > .card-illustration {
  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; box-shadow: none; z-index: -1; margin: 0; background: none;
 }
-.game-card.card-white-mirror .mirror-portrait { background-image: url('/art/mirror-white-frame.webp'); background-size: 100% 100%; }
-.game-card.card-black-mirror .mirror-portrait { background-image: url('/art/mirror-black-frame.webp'); background-size: 100% 100%; }
+.game-card.card-white-mirror .mirror-portrait { background-image: url('../public/art/mirror-white-frame.webp'); background-size: 100% 100%; }
+.game-card.card-black-mirror .mirror-portrait { background-image: url('../public/art/mirror-black-frame.webp'); background-size: 100% 100%; }
 .game-card.card-white-mirror .card-art-ornament, .game-card.card-black-mirror .card-art-ornament { display: none; }
 .game-card.card-white-mirror > .card-family-line, .game-card.card-black-mirror > .card-family-line { width: 100%; flex-direction: row; justify-content: center; gap: 8px; flex-basis: 22px; padding: 0; }
 .game-card.card-white-mirror > .card-title, .game-card.card-black-mirror > .card-title { width: 100%; flex-basis: 48px; margin: 5px 0; }
@@ -2511,7 +2511,7 @@ dialog.card-inspector-dialog {
 .game-card.card-white-mirror .card-title h2, .game-card.card-white-mirror .card-rules p { color: #251b22; text-shadow: 0 1px 3px #fff; }
 .game-card.card-black-mirror .card-title h2, .game-card.card-black-mirror .card-rules p { color: #fff2dc; text-shadow: 0 1px 3px #000; }
 .game-card.card-black-mirror .card-family-line, .game-card.card-black-mirror .card-type-ribbon, .game-card.card-black-mirror .card-rules h3 { color: #e4caff; }
-.card-back-art { position: absolute; inset: 0; background-image: url('/art/card-backs.webp'); background-size: 300% 200%; background-repeat: no-repeat; border-radius: inherit; }
+.card-back-art { position: absolute; inset: 0; background-image: url('../public/art/card-backs.webp'); background-size: 300% 200%; background-repeat: no-repeat; border-radius: inherit; }
 .game-card.card-back { padding: 0; border-radius: 14px; overflow: hidden; }
 .game-card.card-back::before, .game-card.card-back::after { display: none; }
 .game-card.card-back.card-white-mirror, .game-card.card-back.card-black-mirror { border-radius: 50%; }
@@ -2533,7 +2533,7 @@ dialog.card-inspector-dialog {
 .catalog-preview-steps [role='status'] { min-width:42px; }
 @media(max-width:600px) { .game-card.card-white-mirror, .game-card.card-black-mirror { padding-top:76px; } }
 
-.catalog-card-art.catalog-back-art { width: 90px; height: 126px; margin: 12px auto; border-radius: 6px; background-image: url("/art/card-backs.webp"); background-size: 300% 200%; background-repeat: no-repeat; box-shadow: 0 3px 9px #0008; }
+.catalog-card-art.catalog-back-art { width: 90px; height: 126px; margin: 12px auto; border-radius: 6px; background-image: url("../public/art/card-backs.webp"); background-size: 300% 200%; background-repeat: no-repeat; box-shadow: 0 3px 9px #0008; }
 
 /* Glass-centered curses, parchment scrolls, and restrained gothic reverses. */
 .game-card.card-black-mirror:not(.card-back) { padding-inline: 70px; }
@@ -2624,8 +2624,8 @@ dialog.card-inspector-dialog {
  background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
  box-shadow: none;
 }
-.mirror-landing .light-mirror { background-image: url('/art/mirror-white-frame.webp'); filter: drop-shadow(0 0 24px #d8e8ee24); transform: rotate(-6deg); }
-.mirror-landing .dark-mirror { background-image: url('/art/mirror-black-frame.webp'); filter: drop-shadow(0 0 24px #a46ddc30); transform: rotate(6deg) translateY(12px); }
+.mirror-landing .light-mirror { background-image: url('../public/art/mirror-white-frame.webp'); filter: drop-shadow(0 0 24px #d8e8ee24); transform: rotate(-6deg); }
+.mirror-landing .dark-mirror { background-image: url('../public/art/mirror-black-frame.webp'); filter: drop-shadow(0 0 24px #a46ddc30); transform: rotate(6deg) translateY(12px); }
 .mirror-landing .landing-mirror > span { bottom: -19px; letter-spacing: 3px; }
 .mirror-landing h1 { font-size: clamp(44px, 5.6vw, 80px); letter-spacing: .035em; color: #f2e7d4; text-shadow: 0 3px 25px #c3a6df20; }
 .mirror-landing .intro > p:not(.eyebrow) { color: #d0c9cf; }

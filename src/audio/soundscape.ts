@@ -1,6 +1,7 @@
 import { effectClips } from "./effectClips";
 import { musicTracks } from "./musicTracks";
 import type { SoundCue, SoundName } from "./gameSounds";
+import { assetPath } from "../assetPath";
 
 export interface AudioSettings {
   enabled: boolean;
@@ -202,7 +203,7 @@ export class MirrorSoundscape {
     const cached = this.effectBuffers.get(file);
     if (cached) return cached;
     const context = this.context!;
-    const request = fetch("/audio/sfx/" + file)
+    const request = fetch(assetPath("/audio/sfx/" + file))
       .then((response) => {
         if (!response.ok) throw Error("Unable to load " + file);
         return response.arrayBuffer();

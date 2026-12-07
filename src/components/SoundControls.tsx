@@ -10,6 +10,7 @@ import {
 import { subscribeSounds, type SoundName } from "../audio/gameSounds";
 import { effectClips } from "../audio/effectClips";
 import { musicTracks } from "../audio/musicTracks";
+import { assetPath } from "../assetPath";
 
 export function SoundControls() {
   const [settings, setSettings] = useState<AudioSettings>(defaultAudio);
@@ -177,7 +178,7 @@ export function SoundControls() {
         </button>
         <p className="music-credit">
           Downloaded effects: CC0.{" "}
-          <a href="/audio/sfx/CREDITS.md" target="_blank" rel="noreferrer">
+          <a href={assetPath("/audio/sfx/CREDITS.md")} target="_blank" rel="noreferrer">
             Sources and credits
           </a>
           .
